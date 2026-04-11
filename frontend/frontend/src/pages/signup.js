@@ -1,28 +1,48 @@
 import { useState } from "react";
-
+import { UserService } from "../service/userService";
 function SignUp() {
 
     const [name, setName] = useState("");
     const [about, setAbout] = useState("");
     const [gender, setGender] = useState("");
     const [version, setVersion] = useState("select");
-    const [food,setFood] = useState({veg:false,nonveg:false});
-
-    const onDropChnage=(e)=>{
-        setFood({...food,[e.target.name]:e.target.checked})
+    const [food, setFood] = useState({ veg: false, nonveg: false });
+    const [error, setErros] = useState("");
+    const onDropChnage = (e) => {
+        setFood({ ...food, [e.target.name]: e.target.checked })
     }
 
-    const handleSubmit=(e)=>{
+    const handleSubmit = async (e) => {
         e.preventDefault();
         console.log(name);
         console.log(about);
         console.log(gender);
         console.log(version);
         console.log(food);
+        var er = "";
+        if (!name || name == '') {
+            er = "Name, ";
+        }
+        if (!about || about == '') {
+            er += "About, ";
+        }
+        if (!gender || gender == '') {
+            er += "Gender, ";
+        }
+        if (!version || version == 'select') {
+            er += "Version";
+        }
+        if (!er || er == "") {
+            await new UserService().signUp(name, about, gender, version, food);
+        } else {
+            setErros(er + " is invalid");
+            return;
+        }
     }
 
     return (<>
-
+        <div style={{ color: "red" }}>{error}</div>
+        <br />
         <form onSubmit={handleSubmit}>
             <input
                 className="mb-5"
@@ -82,17 +102,17 @@ function SignUp() {
             Veg <input
                 type="checkbox"
                 name={"veg"}
-                checked={food.veg} 
+                checked={food.veg}
                 onChange={onDropChnage}
-                />
+            />
             Non-Veg <input
                 type="checkbox"
                 name={"nonveg"}
                 checked={food.nonveg}
                 onChange={onDropChnage}
-                />
-                 <br />
-                <input type="submit" ></input>
+            />
+            <br />
+            <input type="submit" ></input>
         </form>
     </>);
 }

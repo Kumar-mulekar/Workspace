@@ -42,3 +42,7 @@ export const signIn = async (req,res)=>{
     console.log(isValid);
     res.status(200).json({status: "success",msg: isValid?"Valid":"invalid"});
 }
+export const registerUser = async (req,res)=>{
+    const {name,about,gender,version,food}=req.body;
+    res.status(200).json({"status":"ok"})
+}
